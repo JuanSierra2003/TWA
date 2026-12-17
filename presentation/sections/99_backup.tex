@@ -1,0 +1,47 @@
+% ---------- Backup slides (for questions) ----------
+\begin{frame}{Backup: It\^o vs Stratonovich}
+  \begin{itemize}
+    \item Stratonovich $d s_i = b_{ik}(s)\circ dW_k$ equals It\^o with the extra drift
+          $\tfrac12\sum_{jk} b_{jk}\,\partial_j b_{ik}\,\langle dW^2\rangle/dt$
+    \item The Markov limit of a smooth (colored) noise converges to Stratonovich (Wong--Zakai)
+    \item Euler for $d\bs = \bm b\times\bs$: $|\bs_{n+1}|^2 = |\bs_n|^2 + |\bm b\times\bs_n|^2$, a drift of order $\gamma\,dt$
+  \end{itemize}
+  \explicitcite{C. W. Gardiner, Handbook of Stochastic Methods (Springer, 2004); E. Wong, M. Zakai, Ann. Math. Stat. 36, 1560 (1965).}
+\end{frame}
+
+\begin{frame}{Backup: Poisson brackets for spins}
+  \begin{itemize}
+    \item With $\bs$ normalized like $\bm\sigma$: \ $\{s^a, s^b\} = 2\varepsilon_{abc}\,s^c$
+    \item $\dot s^a = \{s^a, \Ht\} = 2(\nabla\Ht\times\bs)^a$
+    \item A drive $\Omega\sigma^x$ rotates the spin at frequency $2\Omega$
+  \end{itemize}
+  \explicitcite{Hosseinabadi et al., Eq.~(11).}
+\end{frame}
+
+\begin{frame}{Backup: discrete sampling of a spin-1/2}
+  \begin{itemize}
+    \item $|{\uparrow}\rangle$: $s^z = 1$, $s^x, s^y \in \{-1, +1\}$ with probability $\tfrac12$ each
+    \item $\langle s^x\rangle = \langle s^y\rangle = 0$, \ $\langle (s^\alpha)^2\rangle = 1$, \ $\langle s^x s^y\rangle = 0 = \tfrac12\langle\{\sigma^x,\sigma^y\}\rangle$
+    \item $|\bs|^2 = 3$ for every sample
+  \end{itemize}
+  \explicitcite{Schachenmayer, Pikovski, Rey, PRX 5, 011022 (2015); Wootters (1987);
+    B. Sundar, K. C. Wang, K. R. A. Hazzard, Phys. Rev. A 99, 043627 (2019).}
+\end{frame}
+
+\begin{frame}{Backup: positivity of $\Gamma$ and correlated noise}
+  \begin{itemize}
+    \item $\Gamma = U\,\mathrm{diag}(d_k)\,U^\dagger$: independent channels $\tilde L_k = \sum_j \bar U_{jk}L_j$ with rates $d_k \ge 0$
+    \item $\Gamma$ is also the noise covariance; $L = U\sqrt{\mathrm{diag}(d_k)}$ gives $LL^T = \Gamma$
+    \item Two spins: $d_\pm = \gamma \pm \gamma_{12}$; violating $|\gamma_{12}| \le \gamma$ makes $\rho$ unphysical
+  \end{itemize}
+  \explicitcite{Breuer \& Petruccione (2007).}
+\end{frame}
+
+\begin{frame}{Backup: exact solutions}
+  \begin{itemize}
+    \item One spin: the Bloch equations close, $\tfrac{d}{dt}\langle\bm\sigma\rangle = M\langle\bm\sigma\rangle + \bm c$
+    \item Two spins: $\tfrac{d}{dt}\mathrm{vec}\,\rho = \mathcal L\,\mathrm{vec}\,\rho$, $\mathcal L$ of size $16\times16$, solved with $e^{\mathcal L\,\Delta t}$
+    \item Tavis--Cummings, $N = 4$: cavity truncated at $n_\mathrm{max}$ photons, sparse $\mathcal L$, \texttt{expm\_multiply};
+          truncation checked by comparing two cutoffs
+  \end{itemize}
+\end{frame}

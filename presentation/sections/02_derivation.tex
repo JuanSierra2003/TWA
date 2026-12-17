@@ -1,0 +1,134 @@
+% ---------- Derivation: how the Keldysh action is manipulated ----------
+% Notation: psi^q = (psi^+ - psi^-)/2 here; the previous talk used x_q = x^+ - x^- (a factor 2).
+
+\begin{frame}{The Lindblad equation as a path integral}
+  \[
+    \langle O(t)\rangle = \int D[\psi^\pm]\;P_0[\psi_0^\pm]\;O(t)\;e^{iS},
+    \qquad S = S_0 + S_H + S_d
+  \]
+  \[
+    S_d = -i\sum_i\frac{\gamma_i}{2}\int dt\,\big(2L_i^+\bar L_i^- - \bar L_i^+L_i^+ - \bar L_i^-L_i^-\big)
+  \]
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \begin{itemize}
+        \item $\psi^\pm$: fields on the forward and backward branch of $\rho(t) = U\rho_0\,U^\dagger$
+        \item $S_0$: depends on the system (bosons $\alpha$, spins $\bs$)
+        \item $S_H = -\int dt\,(H^+ - H^-)$: one $H$ per branch, opposite signs
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \centering\small
+      Dissipator, term by term ($L^\pm = L(\psi^\pm)$):\\[4pt]
+      \begin{tabular}{@{}lll@{}}
+        \toprule
+        Lindblad & in $S_d$ & branches \\ \midrule
+        $L\rho L^\dagger$ & $+2L^+\bar L^-$ & links them \\
+        $-\tfrac12 L^\dagger L\rho$ & $-\bar L^+L^+$ & forward only \\
+        $-\tfrac12\rho L^\dagger L$ & $-\bar L^-L^-$ & backward only \\ \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+  \explicitcite{Lindblad $\to$ action: L. M. Sieberer, M. Buchhold, S. Diehl, Rep. Prog. Phys. 79, 096001 (2016).
+    Derivation: Hosseinabadi et al., App.~A.}
+\end{frame}
+
+\begin{frame}{Classical and quantum fields: drift and noise appear}
+  \[
+    \psi^\pm = \psi^c \pm \psi^q,\qquad L^\pm = L^c \pm L^q
+  \]
+  \[
+    S_d = -i\sum_i\frac{\gamma_i}{2}\int dt\,\Big[\,
+      \underbrace{-4\,|L_i^q|^2}_{\text{noise}}
+      \;+\; \underbrace{2\big(L_i^q\bar L_i^c - L_i^c\bar L_i^q\big)}_{\text{drift}}\,\Big]
+  \]
+  \begin{itemize}
+    \item Quadratic in the quantum field: a Gaussian weight $e^{-2\gamma\int|L^q|^2}$, the origin of the noise
+    \item Linear in the quantum field: a force, like the Hamiltonian term $H^+ - H^-$
+    \item \alert{Goal:} an action linear in the quantum fields, so that $\int D\psi^q$ gives a
+          $\delta$-function. The quadratic term is in the way.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Hubbard--Stratonovich: a Gaussian integral read backwards}
+  \[
+    S_d = \int dt\;\bar{\mathbf L}\,M\,\mathbf L,\qquad
+    \mathbf L = \begin{pmatrix} L^+\\ -L^-\end{pmatrix},\quad
+    M = \begin{pmatrix} i\gamma/2 & 0\\ i\gamma & i\gamma/2\end{pmatrix}
+  \]
+  \[
+    e^{\,i\bar{\mathbf L}M\mathbf L}
+    \;\propto\; \int D[\Phi^\pm]\;
+    \exp\Big\{\underbrace{-\,i\,\bar\Phi M^{-1}\Phi}_{iS_B}
+      \;+\; \underbrace{i\big(\bar{\mathbf L}\Phi + \bar\Phi\,\mathbf L\big)}_{iS_{sB}}\Big\}
+  \]
+  \explicitcite{A. Kamenev, Field Theory of Non-Equilibrium Systems (CUP, 2023); A. Altland, B. Simons, Condensed Matter Field Theory (CUP, 2010).}
+  \pause
+  \begin{itemize}
+    \item Quadratic in $L$ \ $\longrightarrow$ \ linear in $L$, coupled to a new field $\Phi^\pm$ on each branch
+    \item $S_B$: Gaussian, with no dynamics of its own \ $\Rightarrow$ a Markovian bath
+    \item $S_{sB} = \int dt\,\big(\bar L^+\Phi^+ - \bar L^-\Phi^- + \text{c.c.}\big)$: a linear system--bath coupling,
+          as $x\sum_k\lambda_k(b_k + \bar b_k)$ for a bath of oscillators
+    \item We \alert{re-introduce the bath} that the Lindblad equation had integrated out
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Recovering the noise: the quantum part of the bath field}
+  Rotate the bath field as well, $\Phi^\pm = \Phi^c \pm \Phi^q$. Then $e^{iS_B}$ contains a Gaussian weight:
+  \[
+    e^{-\frac{8}{\gamma}\int dt\,|\Phi^q|^2}
+    \;=\; \Big\langle e^{\,\frac{2i}{\gamma}\int dt\,(\bar\Phi^q\xi + \bar\xi\Phi^q)}\Big\rangle_{\xi},
+    \qquad \langle\xi(t)\,\bar\xi(t')\rangle = 2\gamma\,\delta(t-t')
+  \]
+  \pause
+  \begin{enumerate}
+    \item The Gaussian weight becomes an average over a complex white noise $\xi$
+          (a second Hubbard--Stratonovich step)
+    \item Now $\Phi^q$ appears only linearly: $\int D\Phi^q$ gives a $\delta$-function that fixes
+  \end{enumerate}
+  \[
+    \Phi \equiv -i\,\Phi^c = \frac{\gamma}{2}\,L(\psi^c) + \frac12\,\xi
+  \]
+  \begin{enumerate}\setcounter{enumi}{2}
+    \item What remains is a closed system driven by $\Phi$:
+          \ $H^\pm \to \Ht^\pm = H^\pm - 2\,\mathrm{Im}\big(\bar\Phi\,L^\pm\big)$
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Reading the result: radiation reaction plus vacuum noise}
+  \[
+    \Phi = \underbrace{\frac{\gamma}{2}\,L}_{\text{radiation reaction}}
+      \;+\; \underbrace{\frac12\,\xi}_{\text{vacuum noise}}
+  \]
+  \begin{itemize}
+    \item $\tfrac{\gamma}{2}L$: the field the system emits acts back on it, giving the damping
+    \item $\tfrac12\xi$: the bath's vacuum fluctuations:
+          $\langle\xi\bar\xi\rangle = 2\gamma\delta$
+    \item White noise because the bath is Markovian: a flat $J(\omega)$
+  \end{itemize}
+  \explicitcite{Quantum noise of a Markovian bath: C. Gardiner, P. Zoller, Quantum Noise (Springer, 2004);
+    D. F. Walls, G. J. Milburn, Quantum Optics (Springer, 2008).}
+\end{frame}
+
+\begin{frame}{Truncate as for closed systems: the recipe}
+  \begin{itemize}
+    \item Expand $\Ht^+ - \Ht^-$ to first order in $\psi^q$ (with $\Phi$ held fixed):
+          $\int D\psi^q$ gives $\delta\big(\dot\psi^c - \{\psi^c, \Ht\}\big)$, the initial $\psi^q$ gives $W_0$
+  \end{itemize}
+  \[
+    \Ht = H - 2\sum_i \mathrm{Im}\big(\bar\Phi_i L_i\big),\qquad
+    \Phi_i = \tfrac12\sum_j\Gamma_{ij}L_j + \tfrac12\xi_i,\qquad
+    \langle\xi_i\bar\xi_j\rangle = 2\Gamma_{ij}\,\delta(t-t')
+  \]
+  \centering\small
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Step & Rule \\ \midrule
+    operators & Weyl symbols, e.g.\ $\sigma^\alpha \to s^\alpha$, $a \to \alpha$ \\
+    spins & $\dot\bs = 2\nabla\Ht\times\bs$ \\
+    bosons & $\dot\alpha = -i\,\partial\Ht/\partial\bar\alpha$ \\
+    differentiating & hold $\Phi$ fixed, then substitute \\
+    noise & Stratonovich \\ \bottomrule
+  \end{tabular}
+  \explicitcite{Hosseinabadi et al., Sec.~II A (general rules), Sec.~III A and Table~I (spins).}
+\end{frame}

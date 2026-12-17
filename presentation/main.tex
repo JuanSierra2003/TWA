@@ -1,0 +1,66 @@
+% Group seminar: dissipative truncated Wigner approximation
+% Build: latexmk -pdf main.tex   (or save in VS Code with LaTeX Workshop)
+% Figures: notebooks save PDFs into presentation/figures/ (see figures/README.md);
+%          until a figure exists, its slide shows a labelled placeholder.
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage{amsmath,amssymb,bm,mathtools}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,decorations.pathmorphing}
+
+% ---------- look: Metropolis theme ----------
+\usetheme[progressbar=frametitle]{metropolis}
+\setbeamertemplate{frame numbering}[fraction]
+
+% --- CUSTOM EXPLICIT CITATION SYSTEM ---
+\newcommand{\explicitcite}[1]{%
+  {\let\thefootnote\relax\setlength{\footnotesep}{4pt}%
+   \footnotetext{\raggedright\tiny\textcolor{gray}{\textit{#1}}}}}
+% keep the footnote rule clear of the last line on full slides
+\renewcommand{\footnoterule}{\kern 3pt\hrule width .4\columnwidth\kern 2.6pt}
+
+% Customizing colors for a premium look
+\definecolor{DarkBlue}{HTML}{1A365D}
+\definecolor{AccentColor}{HTML}{D97706}
+\setbeamercolor{frametitle}{bg=DarkBlue, fg=white}
+\setbeamercolor{progress bar}{fg=AccentColor, bg=DarkBlue!30}
+\setbeamercolor{title separator}{fg=AccentColor}
+\setbeamercolor{alerted text}{fg=AccentColor}
+% names used by the slides (title page, roadmap, figure placeholders)
+\colorlet{accent}{DarkBlue}
+\definecolor{quiet}{RGB}{110,110,110}
+
+% ---------- helpers ----------
+\newcommand{\todo}[1]{{\color{red}\footnotesize[#1]}}
+% \nbfig[max height]{file.pdf}{width}{notebook}: the figure if it exists, else a labelled placeholder
+\newcommand{\nbfig}[4][0.62\textheight]{%
+  \IfFileExists{figures/#2}{\includegraphics[width=#3,height=#1,keepaspectratio]{figures/#2}}{%
+    \fcolorbox{quiet}{white}{\parbox[c][0.8\dimexpr#1\relax][c]{\dimexpr#3-2\fboxsep-2\fboxrule\relax}{%
+      \centering\color{quiet}\small
+      figure \texttt{\detokenize{#2}}\\[2pt] save it from \texttt{\detokenize{#4}}}}}}
+\newcommand{\Ht}{\tilde H}
+\newcommand{\bs}{\bm{s}}
+
+% ---------- title ----------
+\title[Dissipative TWA]{Linblad-type spin dynamics with the\\Truncated Wigner Approximation (TWA)}
+\author[J.\,S. Sierra Jaraba]{Juan Sebasti\'an Sierra Jaraba}
+\institute{Group seminar\\{\scriptsize\color{quiet}Based on A.~Hosseinabadi, O.~Chelpanova, J.~Marino, PRX Quantum \textbf{6}, 030344 (2025)}}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\input{sections/01_intro}
+\input{sections/02_derivation}
+\input{sections/03_numerics}
+\input{sections/04_results}
+\input{sections/05_outlook}
+
+\appendix
+\input{sections/99_backup}
+
+\end{document}

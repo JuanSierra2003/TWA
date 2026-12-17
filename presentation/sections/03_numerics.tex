@@ -1,0 +1,41 @@
+% ---------- Spins and numerics ----------
+\begin{frame}{Spins: rotation by a stochastic field}
+  \[
+    \dot\bs_i = \bm{h}_i\times\bs_i,\qquad
+    \bm{h} = \Big(2\Omega - \tfrac{\gamma}{2}s_y - \xi_y,\ \ \tfrac{\gamma}{2}s_x + \xi_x,\ \ 0\Big)
+    \quad\text{(driven spin, } L=\sigma^-\text{)}
+  \]
+  \begin{itemize}
+    \item The length $|\bs_i|$ is conserved along every trajectory
+    \item The drift gives $\dot s_z = -\tfrac{\gamma}{2}(s_x^2 + s_y^2) \le 0$: decay towards $|{\downarrow}\rangle$
+    \item Discrete sampling of $|{\uparrow}\rangle$: $s^x, s^y = \pm1$ (fair coins), $s^z = +1$
+      \begin{itemize}
+        \item $|\bs|^2 = 3$, the value of $\sigma_x^2 + \sigma_y^2 + \sigma_z^2$
+        \item reproduces the spin-1/2 moments, e.g.\ $\langle (s^\alpha)^2\rangle = 1$
+      \end{itemize}
+  \end{itemize}
+  \explicitcite{Discrete TWA: J. Schachenmayer, A. Pikovski, A. M. Rey, Phys. Rev. X 5, 011022 (2015);
+    W. K. Wootters, Ann. Phys. 176, 1 (1987).}
+\end{frame}
+
+\begin{frame}{Numerics: Stratonovich noise needs a midpoint integrator}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}
+        \item Markov limit of a bath with a short correlation time $\Rightarrow$ Stratonovich
+        \item Euler (It\^o) adds $|\bm b\times\bs|^2$ each step: $|\bs|^2$ drifts
+        \item Implicit midpoint conserves $|\bs|$:
+              \[ \bs_{n+1} = \bs_n + \bm b(\bar\bs)\times\bar\bs,\quad \bar\bs = \tfrac12(\bs_n + \bs_{n+1}) \]
+        \item Average over $10^4$--$10^5$ trajectories; statistical error $\propto 1/\sqrt{N_\mathrm{traj}}$
+        \item JAX on a laptop: $10^5$ trajectories $\times$ 4000 steps in $\approx 4.5$\,s
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \centering
+      \nbfig{numerics_length.pdf}{\linewidth}{Toy-Model.ipynb}\\
+      {\scriptsize\color{quiet} Toy model: $d\mathbf{x} = J\mathbf{x}\,\sqrt{\gamma}\,dW$ (rotation in the plane),
+       one trajectory, same noise for all three, $\gamma\,dt = 10^{-3}$}
+    \end{column}
+  \end{columns}
+  \explicitcite{It\^o vs Stratonovich: C. W. Gardiner, Handbook of Stochastic Methods (Springer, 2004); Kamenev (2023).}
+\end{frame}

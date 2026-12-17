@@ -1,0 +1,39 @@
+% ---------- Opening and setting ----------
+\begin{frame}{Open many-body dynamics: exact methods scale as $4^N$}
+  \[
+    \dot\rho = -i[H,\rho] + \sum_{ij}\Gamma_{ji}\Big(L_i\rho L_j^\dagger - \tfrac12\{L_j^\dagger L_i,\rho\}\Big)
+  \]
+  \begin{itemize}
+    \item The density matrix of $N$ spins has $4^N$ entries: $N = 15$ gives $10^9$
+    \item Mean field drops all fluctuations; cumulant expansions truncate correlations;
+          tensor networks need low entanglement
+    \item TWA: classical trajectories plus sampled quantum fluctuations,
+          cost $\propto N$ per trajectory
+  \end{itemize}
+  \explicitcite{Lindblad equation: H.-P. Breuer, F. Petruccione, The Theory of Open Quantum Systems (OUP, 2007).
+    Methods: H. Weimer, A. Kshetrimayum, R. Or\'us, Rev. Mod. Phys. 93, 015008 (2021).}
+\end{frame}
+
+\begin{frame}{Roadmap: from the Lindblad equation to stochastic classical equations}
+  \centering
+  \begin{tikzpicture}[
+      box/.style={draw=accent, rounded corners, align=center, text width=1.7cm,
+                  minimum height=1.25cm, font=\small},
+      arr/.style={-{Stealth[length=2mm]}, accent, thick}]
+    \node[box] (a) {Lindblad\\equation};
+    \node[box, right=0.3cm of a] (b) {Keldysh\\action};
+    \node[box, right=0.3cm of b] (c) {classical and\\quantum fields};
+    \node[box, right=0.3cm of c] (d) {recover\\the bath};
+    \node[box, right=0.3cm of d] (e) {truncate};
+    \node[box, right=0.3cm of e, fill=accent!10] (f) {stochastic\\classical\\equations};
+    \foreach \x/\y in {a/b,b/c,c/d,d/e,e/f} \draw[arr] (\x) -- (\y);
+  \end{tikzpicture}
+  \vspace{1.2em}
+  \begin{enumerate}
+    \item Lindblad equation to stochastic classical equations
+    \item Spins and numerics
+    \item Benchmarks against exact results: one spin, two spins, Tavis--Cummings
+    \item Limits, and the link to non-Markovian baths
+  \end{enumerate}
+\end{frame}
+

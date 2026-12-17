@@ -1,0 +1,42 @@
+% ---------- Limits, beyond Markov, summary ----------
+\begin{frame}{Limits: what TWA does not give you}
+  \begin{itemize}
+    \item Only symmetrized correlators come directly from trajectories,
+          $\tfrac12\langle\{A(t_1),B(t_2)\}\rangle$; response functions need a weak-kick trick
+    \item Strongly quantum regimes: a closed Tavis-Cummings or a spin-1/2 with decay much stronger than the drive
+          needs corrections beyond the noise
+    \item A single trajectory has no physical meaning; only averages do
+    \item Statistical error $\propto 1/\sqrt{N_\mathrm{traj}}$
+  \end{itemize}
+  \explicitcite{Hosseinabadi et al., App.~B (beyond the noise) and App.~C (response functions); Polkovnikov (2010).}
+\end{frame}
+
+\begin{frame}{Beyond Markov: the same structure with memory}
+  \centering
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    & This talk (Markov) & Non-Markovian TWA \\ \midrule
+    equation & $\dot\psi = \{\psi,\ H - 2\,\mathrm{Im}(\bar\Phi L)\}$ & $\dot\phi = \{\phi, H_S\} + \{\phi, A\}\,F$ \\
+    bath field & $\Phi = \tfrac{\gamma}{2}L + \tfrac12\xi$ & $F = \xi - \Sigma^R * A$ \\
+    response to the system & local in time & memory kernel $\Sigma^R(\tau)$ \\
+    noise & white & colored \\ \bottomrule
+  \end{tabular}
+  \vspace{1em}
+  \begin{itemize}
+    \item Both: the system is driven by a bath field = bath noise + the bath's response to the system
+    \item The Markov approximation enters in one place: the bath field has no dynamics of its own
+          ($S_B$ is local in time), so $\langle\xi\bar\xi\rangle \propto \delta(t-t')$
+    \item With a flat $J(\omega)$ the right column reduces to the left one: the Lindblad limit
+  \end{itemize}
+  \explicitcite{Non-Markovian dynamics: H.-P. Breuer, E.-M. Laine, J. Piilo, B. Vacchini, Rev. Mod. Phys. 88, 021002 (2016).}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{enumerate}
+    \item TWA: classical trajectories from Wigner-sampled initial states,
+          equivalent to the Keldysh path integral at linear order in the quantum fields
+    \item Dissipation is a recovered bath field: radiation reaction gives the drift, vacuum fluctuations give the noise
+    \item Against exact results: fails in strongly quantum regimes, where the leading order in quantum fluctuations is not enough: a single spin-1/2 when decay dominates,and the closed Tavis-Cummings model beyond the first oscillation
+  \end{enumerate}
+  \vspace{1em}
+\end{frame}

@@ -96,7 +96,7 @@ def mid_point(v: jnp.ndarray,
 # ---------------------------------------------------------------------------------------
 
 def sample_discrete(key, n_traj, sz=1.0):
-    """Discrete Wigner sampling of a spin-1/2 polarized along z (paper Eq. 17).
+    """Discrete Wigner sampling of a spin-1/2 polarized along z.
 
     s^x and s^y are independent fair coins +-1, s^z = sz (+1 for |up>, -1 for |down>).
     Every sample has |s|^2 = 3, the value of sigma_x^2 + sigma_y^2 + sigma_z^2.

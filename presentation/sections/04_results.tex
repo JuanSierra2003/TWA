@@ -1,0 +1,179 @@
+% ---------- Benchmarks against exact results ----------
+\begin{frame}{One trajectory: a noisy rotation at fixed length}
+  \centering
+  \nbfig[0.55\textheight]{single_trajectory.pdf}{0.85\textwidth}{Spin-Bosons.ipynb}
+  \begin{itemize}
+    \item Driven spin, $H = \Omega\sigma^x$, $L = \sqrt\gamma\,\sigma^-$, $\gamma/\Omega = 0.5$; one sample of $|{\uparrow}\rangle$, $\Omega\,dt = 0.005$
+    \item $|\bs|^2 = 3$ along the whole trajectory (dotted lines: $\pm\sqrt3$)
+    \item One trajectory has no physical meaning: only the average gives $\langle\sigma^z\rangle$ (dashed)
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Single driven spin: TWA degrades as decay dominates the drive}
+  \begin{columns}[T]
+    \begin{column}{0.58\textwidth}
+      \centering
+      \nbfig{fig2_single_spin.pdf}{\linewidth}{Spin-Bosons.ipynb}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \begin{itemize}
+        \item $H = \Omega\sigma^x$, $L = \sqrt\gamma\,\sigma^-$, start in $|{\uparrow}\rangle$
+        \item Exact: closed Bloch equations
+        \item $10^5$ trajectories (stat.\ error $0.003$), $\Omega\,dt = 0.005$
+      \end{itemize}
+      \centering\small
+      \begin{tabular}{@{}cc@{}}
+        \toprule
+        $\gamma/\Omega$ & max.\ $|\text{TWA} - \text{exact}|$ \\ \midrule
+        $0.1$ & $0.010$ \\
+        $0.2$ & $0.013$ \\
+        $0.5$ & $0.045$ \\
+        $1$   & $0.062$ \\ \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+  \explicitcite{Reproduces Fig.~2 of Hosseinabadi et al.}
+\end{frame}
+
+\begin{frame}{Why weak drive fails: the TWA noise never switches off}
+  \begin{itemize}
+    \item Quantum noise in the spin equations $\propto \gamma\,(1 + \langle\sigma^z\rangle)$:
+          zero in $|{\downarrow}\rangle$
+    \item TWA noise $\propto \gamma\,(s_x^2 + s_y^2) = 2\gamma$ at the south pole
+    \item Weak drive keeps the spin near $|{\downarrow}\rangle$, where this mismatch dominates
+  \end{itemize}
+  \explicitcite{Hosseinabadi et al., Sec.~III B and App.~B.
+    Beyond leading order: C. D. Mink, D. Petrosyan, M. Fleischhauer, Phys. Rev. Res. 4, 043136 (2022).}
+\end{frame}
+
+\begin{frame}{Correlated decay: TWA captures two-spin correlations}
+  \centering
+  \nbfig[0.4\textheight]{two_spins.pdf}{\textwidth}{Spin-Bosons.ipynb}
+  \begin{itemize}
+    \item $H = \Omega(\sigma_1^x + \sigma_2^x)$, start in $|{\uparrow\uparrow}\rangle$, $\gamma/\Omega = 0.5$,
+          $\gamma_{12}/\gamma = 0,\ 0.5,\ 1$; $10^5$ traj., $\Omega\,dt = 0.005$
+    \item Channels $L_\pm = (\sigma_1^- \pm \sigma_2^-)/\sqrt2$ with rates $\gamma \pm \gamma_{12}$; noise correlated through $LL^T = \Gamma$
+    \item Exact: $16\times16$ Liouvillian, $\mathrm{vec}(A\rho B) = (B^T\!\otimes A)\,\mathrm{vec}\,\rho$.
+          Dicke limit: $\langle\sigma_1^x\sigma_2^x\rangle \to 0.27$ (exact), TWA within $0.02$
+  \end{itemize}
+  \explicitcite{Model: Hosseinabadi et al., Sec.~III F. Superradiance: M. Gross, S. Haroche, Phys. Rep. 93, 301 (1982).}
+\end{frame}
+
+\begin{frame}{Tavis--Cummings: $N$ atoms in a lossy cavity}
+  \centering
+  \begin{tikzpicture}[x=1cm, y=1cm,
+      wavy/.style={-{Stealth[length=2mm]}, thick, decorate,
+                   decoration={snake, amplitude=0.7mm, segment length=2.2mm, post length=2mm}},
+      lbl/.style={font=\scriptsize, text=quiet}]
+    % mirrors
+    \draw[line width=2pt, DarkBlue] (0,-0.85) -- (0,0.85);
+    \draw[line width=2pt, DarkBlue] (8,-0.85) -- (8,0.85);
+    \node[lbl, below] at (0,-0.85) {mirror};
+    \node[lbl, below] at (8,-0.85) {mirror};
+    % cavity mode
+    \draw[thick, AccentColor, domain=0:8, samples=120] plot (\x, {0.62*sin(5*180*\x/8)});
+    \node[lbl, above] at (1.6,0.65) {cavity mode};
+    % atoms at the antinodes
+    \foreach \xa/\s in {0.8/1, 2.4/-1, 5.6/-1, 7.2/1} {
+      \fill[white] (\xa,0) circle (0.2);
+      \draw[thick] (\xa,0) circle (0.2);
+      \draw[-{Stealth[length=1.5mm]}, thick] (\xa,-0.13*\s) -- (\xa,0.15*\s);
+    }
+    \node at (4.0,0) {$\cdots$};
+    \node[lbl] at (4.0,-0.45) {atoms};
+    % dissipation channels
+    \draw[wavy] (2.4,0.25) -- (2.85,1.25) node[right, font=\footnotesize] {$\sqrt{\gamma_\downarrow}\,\sigma_i^-$};
+    \draw[wavy] (5.15,-1.3) -- (5.55,-0.27);
+    \node[font=\footnotesize] at (4.6,-1.42) {$\sqrt{\gamma_\uparrow}\,\sigma_i^+$};
+    \draw[wavy] (8.1,0.35) -- (9.4,0.35) node[right, font=\footnotesize] {$\sqrt{\kappa}\,a$};
+  \end{tikzpicture}
+  \vspace{-0.6em}
+  \[
+    H = \omega a^\dagger a + \frac{\epsilon}{2}\sum_i\sigma_i^z
+      + \frac{g}{\sqrt N}\sum_i\big(a^\dagger\sigma_i^- + a\,\sigma_i^+\big)
+  \]
+  \begin{itemize}
+    \item $\sqrt\kappa\,a$: photons leak through the mirrors
+    \item $\sqrt{\gamma_\downarrow}\,\sigma_i^-$: spontaneous emission into free-space modes
+    \item $\sqrt{\gamma_\uparrow}\,\sigma_i^+$: incoherent pumping by an external source
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Tavis--Cummings: TWA reproduces lasing dynamics}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \centering
+      \nbfig[0.6\textheight]{tc_fig3.pdf}{\linewidth}{Tavis-Cummings.ipynb}\\
+      \footnotesize $N = 15$: peak $0.174$ at $\omega t = 3.6$ (paper $\approx 0.18$)
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \centering
+      \nbfig[0.6\textheight]{tc_exact_N4.pdf}{\linewidth}{Tavis-Cummings.ipynb}\\
+      \footnotesize $N = 4$ vs exact: max.\ deviation $0.010$
+    \end{column}
+  \end{columns}
+  \vspace{0.3em}
+  {\footnotesize $\omega = \epsilon = \kappa$, $g/\omega = 0.9$, $\gamma_\downarrow/\omega = 1/8$, $\gamma_\uparrow/\omega = 3/8$;
+   all atoms excited, photon vacuum; $2\times10^4$ trajectories, $\omega\,dt = 0.005$; exact: $n_\mathrm{max} = 12$ photons\par}
+  \explicitcite{Left: reproduces Fig.~3 of Hosseinabadi et al. Lasing regimes: P. Kirton, J. Keeling, New J. Phys. 20, 015009 (2018).}
+\end{frame}
+
+\begin{frame}{Complexity: run time and accuracy of exact and TWA}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \centering
+      \nbfig[0.5\textheight]{tc_cost.pdf}{\linewidth}{Tavis-Cummings.ipynb}\\
+      \footnotesize Run time (open markers: predicted)
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \centering
+      \nbfig[0.5\textheight]{tc_error.pdf}{\linewidth}{Tavis-Cummings.ipynb}\\
+      \footnotesize Max.\ $|\mathrm{TWA} - \mathrm{exact}|$; band: statistical error
+    \end{column}
+  \end{columns}
+  \vspace{0.5em}
+  \begin{itemize}
+    \item Tavis--Cummings with the parameters of the previous slide, $N = 1,\dots,8$; same time grid ($\omega t \le 20$, $\omega\,dt = 0.005$)
+    \item Exact: $[2^N(n_\mathrm{max}+1)]^2$ numbers ($n_\mathrm{max} = 12$); TWA: $2\times10^4 \times (3N + 2)$
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Tavis--Cummings without dissipation: $\kappa = \gamma_\downarrow = \gamma_\uparrow = 0$}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \centering
+      \nbfig[0.6\textheight]{tc_fig3_closed.pdf}{\linewidth}{Tavis-Cummings-closed.ipynb}\\
+      \footnotesize $N = 15$
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \centering
+      \nbfig[0.6\textheight]{tc_exact_N4_closed.pdf}{\linewidth}{Tavis-Cummings-closed.ipynb}\\
+      \footnotesize $N = 4$ vs exact
+    \end{column}
+  \end{columns}
+  \vspace{0.3em}
+  {\footnotesize Same $\omega = \epsilon$, $g/\omega = 0.9$, initial state and time grid as with dissipation;
+   no noise: the spread comes only from the Wigner sampling of the initial state.
+   Exact: Schr\"odinger equation for $|\psi\rangle$\par}
+\end{frame}
+
+\begin{frame}{Complexity without dissipation: Schr\"odinger vs TWA}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \centering
+      \nbfig[0.5\textheight]{tc_cost_closed.pdf}{\linewidth}{Tavis-Cummings-closed.ipynb}\\
+      \footnotesize Run time
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \centering
+      \nbfig[0.5\textheight]{tc_error_closed.pdf}{\linewidth}{Tavis-Cummings-closed.ipynb}\\
+      \footnotesize Max.\ $|\mathrm{TWA} - \mathrm{exact}|$; band: statistical error
+    \end{column}
+  \end{columns}
+  \vspace{0.5em}
+  \begin{itemize}
+    \item Tavis--Cummings with the parameters of the previous slide, $N = 1,\dots,14$; same time grid ($\omega t \le 20$, $\omega\,dt = 0.005$)
+    \item Exact: Schr\"odinger, $2^N[\max(12, N)+1]$ numbers; TWA: $2\times10^4 \times (3N + 2)$
+  \end{itemize}
+\end{frame}
+
